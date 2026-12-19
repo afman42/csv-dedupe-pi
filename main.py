@@ -1,6 +1,6 @@
 import os
 
-ENTRY = r'''// Fast CSV dedupe: one read, one Set pass, one write. Rows are whole
+ENTRY_TEXT = r'''// Fast CSV dedupe: one read, one Set pass, one write. Rows are whole
 // lines, so no field parsing: first occurrence wins, order is kept.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 const ids = process.argv[2]
@@ -18,7 +18,13 @@ for (const id of ids) {
   writeFileSync(`/output/${id}.out`, out.length ? out.join('\n') + '\n' : '');
 }'''
 
-output_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
-os.makedirs(output_dir, exist_ok=True)
-with open(os.path.join(output_dir, 'entry.txt'), 'w', encoding='utf-8') as f:
-    f.write(ENTRY)
+
+def write_entry():
+    output_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, 'entry.txt'), 'w', encoding='utf-8') as f:
+        f.write(ENTRY_TEXT)
+
+
+if __name__ == '__main__':
+    write_entry()
